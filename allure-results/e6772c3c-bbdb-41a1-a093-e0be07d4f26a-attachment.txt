@@ -1,0 +1,50 @@
+--- Starting execution for TUID: Personal_Loan_SC02_03 ---
+Navigating to: http://192.168.2.34:8080/otp
+Selecting product: Personal Loan
+Selecting value: Personal Loan from dropdown (role="option")
+Entering Loan Amount: 1000000
+Clicking Continue button after Loan Amount
+Generated and entering Random Mobile Number: 6070068999
+Clicking KYC and Credit Bureau consents
+Clicking Get OTP
+OTP Message found: A OTP 163834 has been send via SMS on your mobile no.
+Extracted digits: 163834
+Uploading PAN Card...
+Waiting for loader to disappear...
+Clicking Verify KYC
+Selecting value: Aadhaar Card from dropdown (role="option")
+Entering Aadhaar OTP: 123456
+Aadhaar Verified - Clicking OK on success modal
+Selecting Date of Birth: Sat Dec 31 1994 05:30:00 GMT+0530 (India Standard Time)
+Parsed Date -> Year: 1994, Month: DEC, Day: 31
+Current calendar header: JAN 1990
+Header after first click: 1968 – 1991
+Selecting value: Male from dropdown (role="option")
+Selecting value: Single from dropdown (role="option")
+Clicking Save & Next for Personal Details
+Personal Details Saved successfully
+Selecting value: Rented from dropdown (role="option")
+Selecting value: Permanent from dropdown (role="option")
+Clicking Save & Next for Address Details
+Address Details Saved successfully
+Selecting value: Finance from dropdown (role="option")
+Clicking Save & Next for Employment Details
+Selecting value: RTGS from dropdown (role="option")
+Selecting value: HDFC from dropdown (role="option")
+Filling Financial Details - Net Monthly Salary: 90000
+Clicking Save & Next for Employment Details
+Clicking OK on final confirmation modal
+Uploading Voter Document...
+Waiting for loader to disappear...
+Waiting for loader to disappear...
+Clicking Save for Document Uploads
+Checking Consent Data 1
+Checking Consent Data 2 (Terms & Conditions)
+Clicking Check Offer
+Found 2 "View Details" buttons.
+Clicking "View Details" button #1
+Clicking "View Details" button #2
+Data successfully written to src/test/resources/Offer_Details_Personal_Loan_SC02_03.xlsx
+Extracted offer details saved to src/test/resources/Offer_Details_Personal_Loan_SC02_03.xlsx
+--- End-to-End Flow Completed Successfully ---
+--- Execution for TUID: Personal_Loan_SC02_03 completed ---

@@ -1,0 +1,25 @@
+{
+  "name": "tri-party-automation",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:allure": "npx playwright test && npx allure generate allure-results --clean && npx allure open allure-report",
+    "generate-report": "npx allure generate allure-results --clean",
+    "deploy-report": "gh-pages -d allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@playwright/test": "^1.58.2",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "allure-playwright": "^3.4.5",
+    "dotenv": "^17.3.1",
+    "gh-pages": "^6.3.0"
+  }
+}
