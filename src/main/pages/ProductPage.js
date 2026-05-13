@@ -144,6 +144,25 @@ class ProductPage extends BasePage {
         this.propertyPincode = page.locator(`//input[@id='pincode']`);
         this.saveAndContinue = page.locator(`//button[normalize-space()='Save & Continue']`);
 
+
+        //Solar
+        this.solarState = page.locator(`//input[@id='solarState']`);
+        this.nameofelectricityBoard = page.locator(`//input[@id='electricityBoardName']`);
+        this.consumwerNumber = page.locator(`//input[@id='consumerNumber']`);
+        this.verifybuttonforConsumerNumber = page.locator(`//button[normalize-space()='Verify']`);
+        this.solarAreaname = page.locator(`//input[@id='solarAreaSelect']`);
+        this.propertyAddress3 = page.locator(`//input[@id='propertyAddress']`);
+        this.solarPincode = page.locator(`//input[@id='pincode']`);
+        this.nameofVendor = page.locator(`//input[@id='vendorName']`);
+        this.isloanavailedonabovePropertyYes = page.locator(`input[type="radio"][value="Yes"]`);
+        this.isloanavailedonabovePropertyNo = page.locator(`input[type="radio"][value="No"]`);
+        this.instiuteName = page.locator(`//input[@id='instituteName']`);
+        this.loanoutstandingAmount = page.locator(`//input[@id='loanOutstandingAmount']`);
+        this.propertyEmi = page.locator(`//input[@id='emiAmount']`);
+        this.nextforOffers = page.locator(`//button[normalize-space()='Next']`);
+
+
+
         this.consentdata1 = page.locator(`//input[@id='consent-data']`);
         this.consentdata2 = page.locator(`//input[@id='accept-terms']`);
         this.checkOffer = page.locator(`//button[normalize-space()='Check Offer']`);
@@ -911,6 +930,73 @@ class ProductPage extends BasePage {
 
         } else if (TD.Product === 'Solar Loan') {
             console.log("Filling Solar Details for Solar Loan...");
+            await this.solarState.waitFor({ state: 'visible', timeout: 30000 });
+            await this.solarState.click();
+            await ReuseMethod.getDropDownOption(this.page, TD.SolarState);
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'SolarStateSelected');
+
+            await this.nameofelectricityBoard.waitFor({ state: 'visible', timeout: 30000 });
+            await this.nameofelectricityBoard.click();
+            await ReuseMethod.getDropDownOption(this.page, TD.NameOfElectricityBoard);
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'NameOfElectricityBoardSelected');
+
+            await this.consumwerNumber.waitFor({ state: 'visible', timeout: 30000 });
+            await this.consumwerNumber.fill(TD.ConsumerNumber);
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'ConsumerNumberEntered');
+
+            await this.verifybuttonforConsumerNumber.waitFor({ state: 'visible', timeout: 30000 });
+            await this.verifybuttonforConsumerNumber.click();
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'ConsumerNumberVerified');
+
+            await this.ok.waitFor({ state: 'visible', timeout: 30000 });
+            await this.ok.click();
+
+            // await this.solarAreaname.waitFor({ state: 'visible', timeout: 30000 });
+            // await this.solarAreaname.click();
+            // await ReuseMethod.getDropDownOption(this.page, TD.SolarAreaName);
+            // await ReuseMethod.Screenshot(this.page, TD.TUID, 'SolarAreaNameSelected');
+
+            // await this.propertyAddress3.waitFor({ state: 'visible', timeout: 30000 });
+            // await this.propertyAddress3.fill(TD.PropertyAddress3);
+            // await ReuseMethod.Screenshot(this.page, TD.TUID, 'PropertyAddress3Entered');
+
+            // await this.solarPincode.waitFor({ state: 'visible', timeout: 30000 });
+            // await this.solarPincode.fill(TD.SolarPincode);
+            // await ReuseMethod.Screenshot(this.page, TD.TUID, 'SolarPincodeEntered');
+
+            await this.nameofVendor.waitFor({ state: 'visible', timeout: 30000 });
+            await this.nameofVendor.click();
+            await ReuseMethod.getDropDownOption(this.page, TD.NameOfVendor);
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'NameOfVendorSelected');
+
+            if (TD.IsLoanAvailedOnAboveProperty === 'Yes') {
+                await this.isloanavailedonabovePropertyYes.waitFor({ state: 'visible', timeout: 30000 });
+                await this.isloanavailedonabovePropertyYes.click();
+                await ReuseMethod.Screenshot(this.page, TD.TUID, 'IsLoanAvailedOnAbovePropertyYesSelected');
+
+                await this.instiuteName.waitFor({ state: 'visible', timeout: 30000 });
+                await this.instiuteName.fill(TD.InstiuteName);
+                await ReuseMethod.Screenshot(this.page, TD.TUID, 'InstiuteNameEntered');
+
+                await this.loanoutstandingAmount.waitFor({ state: 'visible', timeout: 30000 });
+                await this.loanoutstandingAmount.fill(TD.loanoutstandingAmount);
+                await ReuseMethod.Screenshot(this.page, TD.TUID, 'loanoutstandingAmountEntered');
+
+                await this.propertyEmi.waitFor({ state: 'visible', timeout: 30000 });
+                await this.propertyEmi.fill(TD.propertyEmi);
+                await ReuseMethod.Screenshot(this.page, TD.TUID, 'propertyEmiEntered');
+            }
+
+            await this.isloanavailedonabovePropertyNo.waitFor({ state: 'visible', timeout: 30000 });
+            await this.isloanavailedonabovePropertyNo.click();
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'IsLoanAvailedOnAbovePropertyNoSelected');
+
+
+            await this.nextforOffers.waitFor({ state: 'visible', timeout: 30000 });
+            await this.nextforOffers.click();
+            await ReuseMethod.waitForLoader(this.page, this.loaderXpath);
+            await ReuseMethod.Screenshot(this.page, TD.TUID, 'NextForOffersClicked');
+
 
         }
 
@@ -918,6 +1004,7 @@ class ProductPage extends BasePage {
 
         await this.consentdata1.waitFor({ state: 'visible', timeout: 30000 });
         console.log("Checking Consent Data 1");
+
         await this.consentdata1.click();
 
         await this.consentdata2.waitFor({ state: 'visible', timeout: 30000 });
@@ -929,16 +1016,14 @@ class ProductPage extends BasePage {
         await ReuseMethod.Screenshot(this.page, TD.TUID, 'CheckOfferPage');
         await this.checkOffer.click();
 
-        // Wait for results to load (up to 30 seconds)
         try {
-            await this.page.locator('button:has-text("View Details")').first().waitFor({ state: 'visible', timeout: 30000 });
+            await this.page.locator('button:has-text("View Details")').first().waitFor({ state: 'visible', timeout: 10000 });
         } catch (e) {
             console.log("No 'View Details' buttons appeared after 30 seconds. Taking screenshot and ending script.");
             await ReuseMethod.Screenshot(this.page, TD.TUID, 'ViewDetails_Not_Visible');
             return;
         }
 
-        // Handle multiple "View Details" buttons and extract data
         const viewDetailsButtons = await this.page.locator('button:has-text("View Details")').all();
         console.log(`Found ${viewDetailsButtons.length} "View Details" buttons.`);
 
@@ -955,18 +1040,15 @@ class ProductPage extends BasePage {
             await this.page.waitForTimeout(2000); // Wait for modal to appear
 
 
-            // Extract details from the visible modal/container
             let detailContainer = this.page.locator('.modal-content, .offcanvas, .detail-view, .mat-dialog-container').first();
 
-            // Fallback: If standard selectors fail, look for the container with Payment Terms
             if (!(await detailContainer.isVisible())) {
                 detailContainer = this.page.locator('div:has-text("Payment Terms")').last();
             }
 
             if (await detailContainer.isVisible()) {
-                const rowData = { TUID: TD.TUID, ButtonIndex: i + 1 };
+                const rowData = { TUID: TD.TUID, PAN: TD.PAN, ButtonIndex: i + 1 };
 
-                // Capture Bank Name using the provided locator
                 const bankLocator = this.page.locator("//span[@class='text-white text-base font-semibold']");
                 rowData["Bank"] = (await bankLocator.isVisible()) ? (await bankLocator.innerText()).trim() : "";
 
@@ -980,7 +1062,6 @@ class ProductPage extends BasePage {
                     "Tenure of Loan"
                 ];
 
-                // Extract 7 values using the indexed locator and labels provided by user
                 for (let j = 0; j < labels.length; j++) {
                     const spanLocator = this.page.locator(`(//div/div/span[2])[${j + 1}]`);
                     if (await spanLocator.isVisible()) {
@@ -1003,9 +1084,11 @@ class ProductPage extends BasePage {
         }
 
         if (extractedData.length > 0) {
-            const fileName = `src/test/resources/Offer_Details_${TD.TUID}.xlsx`;
+            const fileName = `reports/OfferDetails/Offer_Details_${TD.TUID}.xlsx`;
             await ExcelUtils.writeExcel(extractedData, fileName);
             console.log(`Extracted offer details saved to ${fileName}`);
+
+
         }
 
         await this.page.waitForTimeout(3000);
